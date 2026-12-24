@@ -76,27 +76,29 @@ paper, a pen and a jar of push pins, with a cork board above.
 - [x] Sheets can be taken from the board.
 - [ ] Try it on a live server with two browsers.
 
+## Milestone 2: the party upstairs
+
+- [x] Door at the back of the basement, damp hallway with one bulb, stairs up.
+- [x] Dance floor edge and middle, DJ, lobby with street doors, bar room.
+- [x] Bouncer blocks the room behind the DJ.
+- [x] Open bar, and song requests in exchange for a DJ's delight.
+- [ ] Try it on a live server with several browsers.
+
 ## Next steps
 
-1. **Run milestone 1** on the Ubuntu host with two browsers. Fix what breaks.
-2. **Decide what is on the floor above** and how players get there.
-3. **Milestone 2: the floor above.** Suggested scope:
-   - a way up from the basement
-   - one or two rooms, with the source of the music
-   - the first side quest, finishable alone in a few minutes
-4. **Small quest system**, built for that first quest: tracks each player's
-   progress and shows it with a `quests` command.
-5. **Grow the world** one room or side quest at a time, then add the main story.
-6. **Rehearse on the event network** with several machines, and back up the
+1. **Run milestones 1 and 2** on the Ubuntu host. Fix what breaks.
+2. **First side quest**, finishable alone in a few minutes.
+3. **Small quest system**, built for that quest, with a `quests` command.
+4. **Grow the world**, then add the main story.
+5. **Rehearse on the event network** with several machines, and back up the
    database.
 
 ## Open questions
 
-- What is on the floor above, and who is up there?
+- What is behind the bouncer, and how does a player get in?
+- Can players go out to the street?
 - What is the main story line?
-- Do changes players make to the world last, or reset after a while? With people
-  coming and going, a reset keeps things fresh for new arrivals.
-- Should guests keep progress? Today they are deleted when they leave, and only
-  players with an account are saved.
+- Do changes players make to the world last, or reset after a while?
+- Should guests keep progress? Today they are deleted when they leave.
 - How many people are expected at once? Guest names currently stop at 40.
-- How long should a typical visit be? This sets the size of the side quests.
+- How long should a typical visit be?

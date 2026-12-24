@@ -10,11 +10,12 @@ def at_server_init():
 def at_server_start():
     """Runs on every start and reload, so edits to the world files show up."""
     try:
-        from world import basement
+        from world import basement, upstairs
 
         basement.build()
+        upstairs.build()
     except Exception:
-        logger.log_trace("Could not build the basement")
+        logger.log_trace("Could not build the world")
 
 
 def at_server_stop():

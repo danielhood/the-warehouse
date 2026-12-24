@@ -6,15 +6,16 @@ updates the existing room and NPC rather than making new ones, so changes made
 in-game to these texts are overwritten by what is in this file.
 """
 
-from evennia import create_object, search_tag
 from evennia.objects.models import ObjectDB
+
+from world.common import ensure
 
 ROOM_NAME = "Warehouse Basement"
 ROOM_DESC = (
     "A basement room in an old warehouse space: bare concrete, brick walls, a "
     "low ceiling. Somewhere above, driving electronic music is playing. Down "
     "here it is mostly bass. A small desk sits in one corner, with a cork board "
-    "on the wall above it."
+    "on the wall above it. At the back of the room is a door."
 )
 ROOM_AMBIENCE = [
     "The bass from upstairs hums through the concrete.",
@@ -44,24 +45,6 @@ FIXTURES = [
 ]
 
 
-def ensure(room, tag, typeclass, key, aliases, desc):
-    """Find the tagged object, or create it, then apply the text in this file."""
-    found = list(search_tag(tag, category="world_id"))
-    if found:
-        obj = found[0]
-    else:
-        obj = create_object(
-            typeclass,
-            key=key,
-            location=room,
-            home=room,
-            tags=[(tag, "world_id")],
-        )
-    obj.key = key
-    obj.aliases.add(aliases)
-    obj.db.desc = desc
-
-
 def build():
     # Evennia always makes room #2 and starts new players there. We turn that
     # room into the basement. On the very first start it may not exist yet, but
@@ -73,6 +56,8 @@ def build():
     room.key = ROOM_NAME
     room.db.desc = ROOM_DESC
     room.db.ambience = ROOM_AMBIENCE
+    room.tags.add("muffled", category="music")
+    room.tags.add("basement", category="world_id")
     if not room.scripts.has("ambience"):
         room.scripts.add("typeclasses.ambience.RoomAmbience")
 

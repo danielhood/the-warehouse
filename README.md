@@ -63,11 +63,31 @@ Sheets hold 200 characters and players can carry five. If a guest leaves while
 holding sheets, ones that were pinned before go back on the board and new ones
 are left in the room.
 
+## The party upstairs
+
+The basement door leads to a damp hallway, and its stairs lead up to the dance
+floor.
+
+    hallway - edge of floor - middle of floor - DJ (back room blocked)
+                                   |
+                            lobby and bar room
+
+| Command | What it does |
+| --- | --- |
+| `door`, `up`, `middle`, `dj`, `bar`, `lobby` | Move (`go <place>` also works) |
+| `dance` | Dance |
+| `menu`, `order <drink>`, `drink <drink>` | Use the open bar |
+| `give delight to dj` | Earn a song request |
+| `request <song name>` | Everyone hears the DJ play it for five minutes |
+
+Requests made while a song is playing wait in line.
+
 ## Change things
 
 | What | Where |
 | --- | --- |
-| Room and NPC text | `game_files/world/basement.py` |
+| Room and NPC text | `game_files/world/basement.py`, `upstairs.py` |
+| DJ, drinks, song length | `game_files/typeclasses/venue.py` |
 | How NPCs react | `game_files/typeclasses/npcs.py` |
 | Verbs players can use | `game_files/commands/interact.py` |
 | Desk and board | `game_files/commands/board.py`, `game_files/typeclasses/notes.py` |

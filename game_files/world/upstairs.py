@@ -1,0 +1,132 @@
+"""
+Milestone 2: the hallway and the party upstairs.
+
+Edit the text here, then restart the server.
+"""
+
+from evennia import search_tag
+
+from world.common import ensure
+
+ROOM = "typeclasses.venue.VenueRoom"
+EXIT = "typeclasses.exits.Exit"
+FIXTURE = "typeclasses.notes.Fixture"
+
+# tag: (name, music, description, background lines)
+# music is how the DJ sounds from there: "loud" or "muffled".
+ROOMS = {
+    "hallway": (
+        "Damp Hallway", "muffled",
+        "A narrow hallway lit by a single incandescent bulb hanging from the "
+        "ceiling. The floor is slightly damp and the air smells musty. At the "
+        "far end a stairwell leads up, toward the music.",
+        ["The bulb flickers, then steadies.",
+         "Somewhere above, a crowd cheers."],
+    ),
+    "floor_edge": (
+        "Edge of the Dance Floor", "loud",
+        "You are at one side of a large room filled with interesting people "
+        "dancing to electronic music. Lights and lasers pick out parts of the "
+        "crowd, seemingly at random. Across the room you can see the DJ. The "
+        "stairs you came up lead back down.",
+        ["A laser sweeps across a face painted silver.",
+         "A strobe catches someone dancing in a fur coat and ski goggles."],
+    ),
+    "floor_middle": (
+        "Middle of the Dance Floor", "loud",
+        "Bodies move on every side of you. The DJ is up ahead. From here you "
+        "can see the lobby, and a side room with a bar.",
+        ["Green lasers fan out just above your head.",
+         "The crowd throws its hands up as the bass returns.",
+         "Someone in a mirrored jacket spins past you."],
+    ),
+    "dj_area": (
+        "In Front of the DJ", "loud",
+        "The speakers here rattle your ribs. The DJ works the decks behind a "
+        "table of gear. Behind the DJ is a door to another room, and a bouncer "
+        "stands squarely in front of it.",
+        ["The DJ nudges a fader and grins at the front row.",
+         "A white light swings over the decks."],
+    ),
+    "lobby": (
+        "Lobby", "loud",
+        "The front lobby of the warehouse. The music is a little softer here. "
+        "A set of heavy doors leads out to the street.",
+        ["Cold air slips in around the street doors."],
+    ),
+    "bar": (
+        "Bar Room", "loud",
+        "A side room with a long bar. It's an open bar tonight. A chalkboard "
+        "lists the drinks. Type |wmenu|n to read it.",
+        ["Glasses clink. Someone shouts an order over the music."],
+    ),
+}
+
+# (from, to, name, other names). Every name can be typed to go that way.
+EXITS = [
+    ("basement", "hallway", "door", ["back door"]),
+    ("hallway", "basement", "basement door", ["door", "basement", "back"]),
+    ("hallway", "floor_edge", "stairs", ["up", "upstairs", "stairwell"]),
+    ("floor_edge", "hallway", "stairs", ["down", "downstairs", "stairwell"]),
+    ("floor_edge", "floor_middle", "middle",
+     ["dj", "dance floor", "floor", "middle of the room", "middle of the floor"]),
+    ("floor_middle", "floor_edge", "side", ["edge", "back", "side of the room"]),
+    ("floor_middle", "dj_area", "dj", ["dj booth", "front"]),
+    ("floor_middle", "lobby", "lobby", []),
+    ("floor_middle", "bar", "bar", ["side room"]),
+    ("dj_area", "floor_middle", "middle", ["back", "dance floor", "floor"]),
+    ("lobby", "floor_middle", "dance floor", ["middle", "floor", "back"]),
+    ("bar", "floor_middle", "dance floor", ["middle", "floor", "back"]),
+]
+
+# Exits that are there to be seen but not used: (room, name, other names, reply)
+BLOCKED = [
+    ("dj_area", "back room", ["backstage"],
+     "The bouncer steps in front of you and shakes his head."),
+    ("lobby", "street doors", ["street", "doors", "outside"],
+     "You push a door open, feel the cold, and decide the night isn't over."),
+]
+
+# (room, tag, typeclass, name, other names, description)
+PEOPLE = [
+    ("dj_area", "dj", "typeclasses.venue.DJ", "DJ", ["the dj"],
+     "Headphones over one ear, completely in the mix."),
+    ("dj_area", "bouncer", "typeclasses.venue.Bouncer", "bouncer", ["guard"],
+     "Large, calm and not moving."),
+    ("bar", "bartender", "typeclasses.venue.Bartender", "bartender", ["barkeep"],
+     "Quick hands, rolled-up sleeves."),
+    ("bar", "chalkboard", FIXTURE, "chalkboard", ["drinks list"],
+     "Beer, glass of wine, sourpuss shot, vodka shot, screwdriver, DJ's delight."),
+]
+
+
+def build():
+    basement = list(search_tag("basement", category="world_id"))
+    if not basement:
+        return  # very first start; Evennia restarts once and this runs again
+    rooms = {"basement": basement[0]}
+
+    for tag, (key, music, desc, ambience) in ROOMS.items():
+        room = ensure(None, tag, ROOM, key, [], desc)
+        room.tags.add(music, category="music")
+        room.db.ambience = ambience
+        if not room.scripts.has("ambience"):
+            room.scripts.add("typeclasses.ambience.RoomAmbience")
+        rooms[tag] = room
+
+    for start, end, key, aliases in EXITS:
+        ensure(rooms[start], f"exit_{start}_{end}", EXIT, key, aliases, None,
+               destination=rooms[end])
+
+    for start, key, aliases, reply in BLOCKED:
+        door = ensure(rooms[start], f"blocked_{start}", EXIT, key, aliases, None,
+                      destination=rooms[start])
+        door.locks.add("traverse:false()")
+        door.db.err_traverse = reply
+
+    for where, tag, typeclass, key, aliases, desc in PEOPLE:
+        ensure(rooms[where], tag, typeclass, key, aliases, desc)
+
+    dj = list(search_tag("dj", category="world_id"))[0]
+    if not dj.scripts.has("setlist"):
+        dj.scripts.add("typeclasses.venue.Setlist")

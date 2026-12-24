@@ -49,6 +49,20 @@ internet as it is.
 4. `say hello` reaches the other player.
 5. Wait 90 seconds for a background message about the music.
 
+## The desk and cork board
+
+| Command | What it does |
+| --- | --- |
+| `write <message>` / `draw <picture>` | Make a sheet, which you then hold |
+| `post` | Pin it to the cork board |
+| `read board` | Read one sheet from the board, at random |
+| `take note` | Keep the one you just read |
+| `read note` | Read one you are holding |
+
+Sheets hold 200 characters and players can carry five. If a guest leaves while
+holding sheets, ones that were pinned before go back on the board and new ones
+are left in the room.
+
 ## Change things
 
 | What | Where |
@@ -56,6 +70,7 @@ internet as it is.
 | Room and NPC text | `game_files/world/basement.py` |
 | How NPCs react | `game_files/typeclasses/npcs.py` |
 | Verbs players can use | `game_files/commands/interact.py` |
+| Desk and board | `game_files/commands/board.py`, `game_files/typeclasses/notes.py` |
 | Login screen | `game_files/server/conf/connection_screens.py` |
 
 After editing: `docker compose restart` (or stop and rerun `run-native.sh`).

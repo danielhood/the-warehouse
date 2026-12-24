@@ -2,6 +2,7 @@
 
 from evennia import default_cmds
 
+from commands.board import CmdPost, CmdRead, CmdTake, CmdWrite
 from commands.interact import CmdInteract
 
 
@@ -10,7 +11,8 @@ class CharacterCmdSet(default_cmds.CharacterCmdSet):
 
     def at_cmdset_creation(self):
         super().at_cmdset_creation()
-        self.add(CmdInteract())
+        for command in (CmdInteract, CmdWrite, CmdPost, CmdRead, CmdTake):
+            self.add(command())
 
 
 class AccountCmdSet(default_cmds.AccountCmdSet):

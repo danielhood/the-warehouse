@@ -65,6 +65,17 @@ stand-ins.
 
 There is no way out of the basement yet.
 
+## The desk and cork board
+
+The first thing players can change. In the basement corner are a desk, a pad of
+paper, a pen and a jar of push pins, with a cork board above.
+
+- [x] Write a short message or describe a picture.
+- [x] Keep the sheet or pin it to the board.
+- [x] Reading the board shows one sheet at random.
+- [x] Sheets can be taken from the board.
+- [ ] Try it on a live server with two browsers.
+
 ## Next steps
 
 1. **Run milestone 1** on the Ubuntu host with two browsers. Fix what breaks.
@@ -72,7 +83,6 @@ There is no way out of the basement yet.
 3. **Milestone 2: the floor above.** Suggested scope:
    - a way up from the basement
    - one or two rooms, with the source of the music
-   - the first object players can change, where everyone sees the result
    - the first side quest, finishable alone in a few minutes
 4. **Small quest system**, built for that first quest: tracks each player's
    progress and shows it with a `quests` command.

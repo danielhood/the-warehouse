@@ -13,7 +13,8 @@ ROOM_NAME = "Warehouse Basement"
 ROOM_DESC = (
     "A basement room in an old warehouse space: bare concrete, brick walls, a "
     "low ceiling. Somewhere above, driving electronic music is playing. Down "
-    "here it is mostly bass."
+    "here it is mostly bass. A small desk sits in one corner, with a cork board "
+    "on the wall above it."
 )
 ROOM_AMBIENCE = [
     "The bass from upstairs hums through the concrete.",
@@ -27,6 +28,38 @@ FIGURE_DESC = (
     "Hood up, headphones on, leaning against the wall and nodding slightly to "
     "a beat."
 )
+
+# Things in the room: (tag, typeclass, name, other names, description)
+FIXTURES = [
+    ("desk", "typeclasses.notes.Fixture", "small desk", ["desk", "table"],
+     "A small, scratched desk. On it are a pad of paper, a pen and a jar of push pins."),
+    ("pad", "typeclasses.notes.Fixture", "pad of paper", ["pad"],
+     "A pad of plain paper. Type |wwrite <message>|n or |wdraw <picture>|n to use it."),
+    ("pen", "typeclasses.notes.Fixture", "pen", ["biro"],
+     "A cheap black pen that still works."),
+    ("pins", "typeclasses.notes.Fixture", "jar of push pins", ["jar", "pins", "push pins"],
+     "A glass jar full of coloured push pins."),
+    ("cork_board", "typeclasses.notes.CorkBoard", "cork board", ["board", "corkboard"],
+     "A cork board, pocked with old pin holes."),
+]
+
+
+def ensure(room, tag, typeclass, key, aliases, desc):
+    """Find the tagged object, or create it, then apply the text in this file."""
+    found = list(search_tag(tag, category="world_id"))
+    if found:
+        obj = found[0]
+    else:
+        obj = create_object(
+            typeclass,
+            key=key,
+            location=room,
+            home=room,
+            tags=[(tag, "world_id")],
+        )
+    obj.key = key
+    obj.aliases.add(aliases)
+    obj.db.desc = desc
 
 
 def build():
@@ -43,18 +76,8 @@ def build():
     if not room.scripts.has("ambience"):
         room.scripts.add("typeclasses.ambience.RoomAmbience")
 
-    # The tag is how we find the same NPC again, even if it is renamed.
-    found = list(search_tag("hooded_figure", category="world_id"))
-    if found:
-        figure = found[0]
-    else:
-        figure = create_object(
-            "typeclasses.npcs.HoodedFigure",
-            key=FIGURE_NAME,
-            location=room,
-            home=room,
-            tags=[("hooded_figure", "world_id")],
-        )
-    figure.key = FIGURE_NAME
-    figure.aliases.add(FIGURE_ALIASES)
-    figure.db.desc = FIGURE_DESC
+    # The tag is how we find the same object again, even if it is renamed.
+    ensure(room, "hooded_figure", "typeclasses.npcs.HoodedFigure",
+           FIGURE_NAME, FIGURE_ALIASES, FIGURE_DESC)
+    for fixture in FIXTURES:
+        ensure(room, *fixture)

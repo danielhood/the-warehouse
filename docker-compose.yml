@@ -1,0 +1,17 @@
+services:
+  warehouse:
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "4001:4001"   # web page and browser client
+      - "4002:4002"   # websocket used by the browser client
+    environment:
+      # Only used the first time the game starts. Set these in a .env file.
+      EVENNIA_SUPERUSER_USERNAME: ${ADMIN_NAME:-admin}
+      EVENNIA_SUPERUSER_PASSWORD: ${ADMIN_PASSWORD:-warehouse}
+    volumes:
+      - ./game_files:/game_files:ro   # our code and story text
+      - warehouse-data:/data          # accounts and saved world
+volumes:
+  warehouse-data:

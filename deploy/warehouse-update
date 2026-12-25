@@ -1,0 +1,30 @@
+#!/bin/sh
+# Run by a systemd timer: deploys the newest commit on main once its GitHub
+# test has passed. Installed outside the repo so a pull can't change it.
+set -eu
+
+REPO=${REPO:-danielhood/the-warehouse}
+DIR=${DIR:-$HOME/the-warehouse}
+STATE=${STATE:-$HOME/.warehouse-deployed}
+
+cd "$DIR"
+git fetch -q origin main
+new=$(git rev-parse origin/main)
+[ "$new" != "$(cat "$STATE" 2>/dev/null)" ] || exit 0
+
+result=$(curl -fsS "https://api.github.com/repos/$REPO/actions/workflows/test.yml/runs?head_sha=$new&event=push&branch=main" |
+    python3 -c 'import json, sys
+runs = json.load(sys.stdin)["workflow_runs"]
+print(runs[0]["conclusion"] or "pending" if runs else "pending")')
+
+case $result in
+    success) ;;
+    pending) echo "Waiting for the test of $new"; exit 0 ;;
+    *) echo "Not deploying $new: test result was $result"; exit 0 ;;
+esac
+
+git checkout -q --force --detach "$new"
+# Recorded first, so a broken commit doesn't restart the game every two minutes.
+echo "$new" > "$STATE"
+echo "Deploying $new"
+sh scripts/deploy.sh

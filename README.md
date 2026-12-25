@@ -29,6 +29,10 @@ Needs Python 3.12 or newer (Ubuntu 24.04 has it).
     sudo apt install python3-venv
     ADMIN_PASSWORD=pick-something ./run-native.sh
 
+## Deploy automatically
+
+See [docs/deploy.md](docs/deploy.md).
+
 ## Play
 
 Open `http://<server-ip>:4001/webclient` and type `connect guest`.

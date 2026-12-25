@@ -31,9 +31,9 @@ use a machine or VM with nothing else important on it.
 
 4. Install the updater and start the timer:
 
-       cd /home/warehouse/the-warehouse
-       sudo install -m 755 deploy/warehouse-update /usr/local/bin/
-       sudo install -m 644 deploy/warehouse-update.service deploy/warehouse-update.timer /etc/systemd/system/
+       SRC=/home/warehouse/the-warehouse/deploy
+       sudo install -m 755 $SRC/warehouse-update /usr/local/bin/
+       sudo install -m 644 $SRC/warehouse-update.service $SRC/warehouse-update.timer /etc/systemd/system/
        sudo systemctl daemon-reload
        sudo systemctl enable --now warehouse-update.timer
 

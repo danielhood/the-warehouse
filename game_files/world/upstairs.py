@@ -50,7 +50,9 @@ ROOMS = {
         "table of gear. Behind the DJ is a door to another room, and a bouncer "
         "stands squarely in front of it.",
         ["The DJ nudges a fader and grins at the front row.",
-         "A white light swings over the decks."],
+         "A white light swings over the decks.",
+         "The bouncer looks in your direction with no expression on his face.",
+         "The bouncer surveys the crowd, subtly nodding to the beat."],
     ),
     "lobby": (
         "Lobby", "loud",

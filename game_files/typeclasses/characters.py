@@ -2,11 +2,13 @@
 Players, and how they look to each other.
 
 Each part of a player's look is bought from a vendor and saved on the
-character. To add one for a new vendor, add it to LOOKS.
+character. Single descriptions, such as the outfit, are listed in LOOKS. Body
+art can be many things at once and is in body_art.py.
 """
 
 from evennia.objects.objects import DefaultCharacter
 
+from typeclasses.body_art import art_line, body_art
 from typeclasses.notes import safe
 from typeclasses.objects import ObjectParent
 
@@ -21,11 +23,12 @@ class Character(ObjectParent, DefaultCharacter):
 
     def get_look_lines(self):
         """What the player has chosen, one line per part."""
-        return [
+        lines = [
             f"{label}: {safe(self.attributes.get(attr))}"
             for attr, label in LOOKS
             if self.attributes.get(attr)
         ]
+        return lines + [art_line(art) for art in body_art(self)]
 
     def get_display_desc(self, looker, **kwargs):
         lines = self.get_look_lines()

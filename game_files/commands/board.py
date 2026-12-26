@@ -5,6 +5,7 @@ import random
 from evennia import Command, create_object, search_tag
 from evennia.commands.default.general import CmdGet
 
+from typeclasses.body_art import BusinessCard
 from typeclasses.notes import MAX_HELD, MAX_LENGTH, Note
 
 NOTE_WORDS = ("", "note", "message", "picture", "drawing", "sketch", "paper", "sheet")
@@ -126,6 +127,7 @@ class CmdRead(Command):
     Usage:
       read board    (one sheet from the board, picked at random)
       read note     (the one you are holding)
+      read card     (a business card you are holding)
     """
 
     key = "read"
@@ -136,6 +138,12 @@ class CmdRead(Command):
         player = self.caller
         words = self.args.lower().split()
         held = held_notes(player)
+
+        if "card" in words:
+            for obj in player.contents:
+                if isinstance(obj, BusinessCard):
+                    player.msg(obj.db.desc)
+                    return
 
         if held and "board" not in words and words:
             last = player.ndb.last_note

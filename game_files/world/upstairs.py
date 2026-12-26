@@ -68,7 +68,7 @@ ROOMS = {
         "A side room with a long bar. It's an open bar tonight. A chalkboard "
         "lists the drinks. Type |wmenu|n to read it. Along one wall a vendor "
         "has set up a stall: racks of clothes, a table of accessories and a "
-        "tall mirror.",
+        "tall mirror. Next to it, a tattoo artist sits at a small table.",
         ["Glasses clink. Someone shouts an order over the music.",
          "The bartender quickly wipes down the counter of the bar.",
          "The bartender smoothly flips a bottle in the air while mixing a drink."],
@@ -124,6 +124,12 @@ PEOPLE = [
     ("bar", "mirror", "typeclasses.vendors.Mirror", "mirror",
      ["tall mirror", "in mirror", "in the mirror", "into the mirror"],
      "A tall mirror in a chipped gold frame, leaning against the wall."),
+    ("bar", "tattoo_artist", "typeclasses.vendors.TattooArtist",
+     "tattoo artist", ["artist", "tattooist"],
+     "Both arms inked to the knuckles, snapping on a fresh pair of gloves."),
+    ("bar", "tattoo_table", FIXTURE, "tattoo table", [],
+     "A small table with inks, henna cones, sheets of water transfers, pots "
+     "of paint and a buzzing tattoo machine."),
 ]
 
 

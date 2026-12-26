@@ -91,6 +91,9 @@ Open to everyone early on, not locked behind an achievement.
 
 - [x] Clothing vendor: players describe any outfit with `wear`.
 - [x] Mirror to preview it.
+- [x] Tattoo artist: tattoos, body paint and face paint, with a card for the
+      main shop.
+- [ ] Piercings at the main shop, The Bar and Bead (354 Alley Ave).
 - [ ] More vendors for other parts of a player's look.
 - [ ] Try it on a live server with two browsers.
 

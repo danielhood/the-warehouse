@@ -97,12 +97,28 @@ A vendor in the bar room has whatever you want to wear.
 | `wear nothing` | Take it off |
 | `look mirror` | See how you look |
 
+## Tattoos and paint
+
+A tattoo artist in the bar room does permanent, henna and water transfer
+tattoos, body paint and face paint. Have as many as you like.
+
+| Command | What it does |
+| --- | --- |
+| `talk artist` | Hear what's on offer |
+| `tattoo` | Pick a type, a body location and the image (`q` leaves) |
+| `wash` | Remove anything that isn't permanent |
+| `read card` | Read the shop's business card |
+
+A permanent tattoo can't be removed. It can be covered with another, which
+works 60% of the time and otherwise leaves an unrecognizable tattoo.
+
 ## Change things
 
 | What | Where |
 | --- | --- |
 | Room and NPC text | `game_files/world/basement.py`, `upstairs.py` |
 | Vendors, mirror, how players look | `game_files/typeclasses/vendors.py`, `characters.py`, `game_files/commands/style.py` |
+| Tattoos, paint, the shop's card | `game_files/typeclasses/body_art.py`, `game_files/commands/tattoo.py` |
 | DJ, drinks, song length | `game_files/typeclasses/venue.py` |
 | How NPCs react | `game_files/typeclasses/npcs.py` |
 | Verbs players can use | `game_files/commands/interact.py` |

@@ -58,7 +58,10 @@ ROOMS = {
         "Lobby", "loud",
         "The front lobby of the warehouse. The music is a little softer here. "
         "A set of heavy doors leads out to the street.",
-        ["Cold air slips in around the street doors."],
+        ["Cold air slips in around the street doors.",
+         "The sound of a bus rumbling by can be heard from outside.",
+         "Someone opens the door from the main room, looks around, and quickly "
+         "darts back inside."],
     ),
     "bar": (
         "Bar Room", "loud",

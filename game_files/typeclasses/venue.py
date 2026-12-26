@@ -3,6 +3,7 @@
 import time
 
 from evennia import search_tag
+from evennia.utils import delay
 
 from typeclasses.notes import safe
 from typeclasses.npcs import NPC
@@ -80,8 +81,13 @@ class DJ(NPC):
         if not isinstance(moved_obj, Drink):
             return
         player = source_location
-        moved_obj.delete()
         player.db.song_requests = (player.db.song_requests or 0) + 1
+        # "give" still needs the glass after this hook, to name it in its
+        # messages. Drink it once the command is done.
+        delay(0, self.down_drink, moved_obj, player)
+
+    def down_drink(self, drink, player):
+        drink.delete()
         player.msg(
             "The DJ downs the DJ's delight, lifts one headphone and shouts, "
             "\"What do you want to hear?\" Type |wrequest <song name>|n."

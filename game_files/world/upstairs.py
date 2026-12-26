@@ -67,7 +67,9 @@ ROOMS = {
         "Bar Room", "loud",
         "A side room with a long bar. It's an open bar tonight. A chalkboard "
         "lists the drinks. Type |wmenu|n to read it.",
-        ["Glasses clink. Someone shouts an order over the music."],
+        ["Glasses clink. Someone shouts an order over the music.",
+         "The bartender quickly wipes down the counter of the bar.",
+         "The bartender smoothly flips a bottle in the air while mixing a drink."],
     ),
 }
 

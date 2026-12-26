@@ -5,6 +5,7 @@ from evennia import default_cmds
 from commands.board import CmdPost, CmdRead, CmdTake, CmdWrite
 from commands.club import CmdDance, CmdDrink, CmdGo, CmdMenu, CmdOrder, CmdRequest
 from commands.interact import CmdInteract
+from commands.style import CmdWear
 
 
 class CharacterCmdSet(default_cmds.CharacterCmdSet):
@@ -15,6 +16,7 @@ class CharacterCmdSet(default_cmds.CharacterCmdSet):
         for command in (
             CmdInteract, CmdWrite, CmdPost, CmdRead, CmdTake,
             CmdGo, CmdDance, CmdMenu, CmdOrder, CmdDrink, CmdRequest,
+            CmdWear,
         ):
             self.add(command())
 

@@ -66,7 +66,9 @@ ROOMS = {
     "bar": (
         "Bar Room", "loud",
         "A side room with a long bar. It's an open bar tonight. A chalkboard "
-        "lists the drinks. Type |wmenu|n to read it.",
+        "lists the drinks. Type |wmenu|n to read it. Along one wall a vendor "
+        "has set up a stall: racks of clothes, a table of accessories and a "
+        "tall mirror.",
         ["Glasses clink. Someone shouts an order over the music.",
          "The bartender quickly wipes down the counter of the bar.",
          "The bartender smoothly flips a bottle in the air while mixing a drink."],
@@ -108,6 +110,20 @@ PEOPLE = [
      "Quick hands, rolled-up sleeves."),
     ("bar", "chalkboard", FIXTURE, "chalkboard", ["drinks list"],
      "Beer, glass of wine, sourpuss shot, vodka shot, screwdriver, DJ's delight."),
+    ("bar", "clothing_vendor", "typeclasses.vendors.ClothingVendor",
+     "clothing vendor", ["vendor", "seller"],
+     "Wearing at least three decades of fashion at once, and pulling it off."),
+    ("bar", "clothing_racks", FIXTURE, "clothing rack",
+     ["racks", "rack", "clothing racks", "clothes", "clothing"],
+     "Rack after rack of one-off pieces: fur, sequins, mesh, vinyl and things "
+     "that are harder to name. No two alike, and no price tags."),
+    ("bar", "accessory_table", FIXTURE, "accessory table",
+     ["table", "accessories"],
+     "A table heaped with goggles, hats, candy bracelets, chains, gloves and "
+     "glow sticks."),
+    ("bar", "mirror", "typeclasses.vendors.Mirror", "mirror",
+     ["tall mirror", "in mirror", "in the mirror", "into the mirror"],
+     "A tall mirror in a chipped gold frame, leaning against the wall."),
 ]
 
 

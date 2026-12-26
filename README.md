@@ -86,11 +86,23 @@ floor.
 
 Requests made while a song is playing wait in line.
 
+## Clothes
+
+A vendor in the bar room has whatever you want to wear.
+
+| Command | What it does |
+| --- | --- |
+| `talk vendor` | Hear how it works |
+| `wear <description>` | Wear it; others see it when they look at you |
+| `wear nothing` | Take it off |
+| `look mirror` | See how you look |
+
 ## Change things
 
 | What | Where |
 | --- | --- |
 | Room and NPC text | `game_files/world/basement.py`, `upstairs.py` |
+| Vendors, mirror, how players look | `game_files/typeclasses/vendors.py`, `characters.py`, `game_files/commands/style.py` |
 | DJ, drinks, song length | `game_files/typeclasses/venue.py` |
 | How NPCs react | `game_files/typeclasses/npcs.py` |
 | Verbs players can use | `game_files/commands/interact.py` |

@@ -84,6 +84,16 @@ paper, a pen and a jar of push pins, with a cork board above.
 - [x] Open bar, and song requests in exchange for a DJ's delight.
 - [ ] Try it on a live server with several browsers.
 
+## Player looks
+
+Vendors with tables in the bar let players customize how others see them.
+Open to everyone early on, not locked behind an achievement.
+
+- [x] Clothing vendor: players describe any outfit with `wear`.
+- [x] Mirror to preview it.
+- [ ] More vendors for other parts of a player's look.
+- [ ] Try it on a live server with two browsers.
+
 ## Next steps
 
 1. **Run milestones 1 and 2** on the Ubuntu host. Fix what breaks.

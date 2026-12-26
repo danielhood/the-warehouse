@@ -42,7 +42,7 @@ ROOMS = {
          "The crowd throws its hands up as the bass returns.",
          "Someone in a mirrored jacket spins past you.",
          "A dancer with a mohawk, phat pants and reflective suspenders stomps "
-         "out the beat."],
+         "to the beat."],
     ),
     "dj_area": (
         "In Front of the DJ", "loud",

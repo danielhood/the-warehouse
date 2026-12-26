@@ -30,7 +30,9 @@ ROOMS = {
         "crowd, seemingly at random. Across the room you can see the DJ. The "
         "stairs you came up lead back down.",
         ["A laser sweeps across a face painted silver.",
-         "A strobe catches someone dancing in a fur coat and ski goggles."],
+         "A strobe catches someone dancing in a fur coat and goggles.",
+         "Someone in head-to-toe fun fur bounces by, arms stacked with candy "
+         "bracelets."],
     ),
     "floor_middle": (
         "Middle of the Dance Floor", "loud",
@@ -38,7 +40,9 @@ ROOMS = {
         "can see the lobby, and a side room with a bar.",
         ["Green lasers fan out just above your head.",
          "The crowd throws its hands up as the bass returns.",
-         "Someone in a mirrored jacket spins past you."],
+         "Someone in a mirrored jacket spins past you.",
+         "A dancer with a mohawk, phat pants and reflective suspenders stomps "
+         "out the beat."],
     ),
     "dj_area": (
         "In Front of the DJ", "loud",

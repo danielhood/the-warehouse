@@ -177,7 +177,7 @@ class CmdDrink(Command):
 
 class CmdRequest(Command):
     """
-    ask the DJ for a song, after giving them a DJ's delight
+    ask the DJ for a song
 
     Usage:
       request <song name>
@@ -195,7 +195,7 @@ class CmdRequest(Command):
         if not dj:
             player.msg("You need to be in front of the DJ.")
         elif not player.db.song_requests:
-            player.msg("The DJ can't hear you. Maybe bring them a DJ's delight from the bar.")
+            player.msg("The DJ can't hear you. They look thirsty, though.")
         elif not song:
             player.msg("Request what? Type |wrequest <song name>|n.")
         elif len(song) > MAX_SONG:

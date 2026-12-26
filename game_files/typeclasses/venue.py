@@ -55,6 +55,12 @@ class Drink(Object):
         if move_type == "teleport":
             self.delete()
 
+    def get_display_desc(self, looker, **kwargs):
+        desc = super().get_display_desc(looker, **kwargs)
+        if self.db.drink == "dj's delight" and self.location == looker:
+            return "It has a faint blue glow."
+        return desc
+
 
 class Bartender(NPC):
     def at_interact(self, player, verb):
@@ -68,7 +74,7 @@ class Bouncer(NPC):
 
 class DJ(NPC):
     def at_interact(self, player, verb):
-        player.msg("The DJ smiles and nods while continuing to mix.")
+        player.msg("The DJ smiles and nods while continuing to mix. They look thirsty.")
 
     def at_pre_object_receive(self, arriving_object, source_location, **kwargs):
         if isinstance(arriving_object, Drink) and arriving_object.db.drink == "dj's delight":

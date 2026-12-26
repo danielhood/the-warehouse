@@ -90,7 +90,7 @@ BLOCKED = [
 # (room, tag, typeclass, name, other names, description)
 PEOPLE = [
     ("dj_area", "dj", "typeclasses.venue.DJ", "DJ", ["the dj"],
-     "Headphones over one ear, completely in the mix."),
+     "Headphones over one ear, completely in the mix. The DJ looks thirsty."),
     ("dj_area", "bouncer", "typeclasses.venue.Bouncer", "bouncer", ["guard"],
      "Large, calm and not moving."),
     ("bar", "bartender", "typeclasses.venue.Bartender", "bartender", ["barkeep"],

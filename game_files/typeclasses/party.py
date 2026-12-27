@@ -16,6 +16,8 @@ from typeclasses.npcs import NPC
 
 PARTNER_CHANCE = 0.5
 STAY_SECONDS = 15
+# The most others a player's dancing can bring over before it brings GlowGuy.
+MAX_OTHERS = 3
 PARTY_LINES = [
     "Amazing party!",
     "Haven't seen a light show like this in weeks!",
@@ -28,10 +30,20 @@ def summon_partner(player):
     """Maybe bring someone over to dance with the player."""
     if random.random() >= PARTNER_CHANCE:
         return
-    waiting = [npc for npc in search_tag("dancer", category="pool") if not npc.location]
+    dancers = list(search_tag("dancer", category="pool"))
+    waiting = [npc for npc in dancers if not npc.location]
     if not waiting:
         return
-    npc = random.choice(waiting)
+
+    others = player.db.others_since_glow_guy or 0
+    glow_guy = next((npc for npc in dancers if isinstance(npc, GlowGuy)), None)
+    if others >= MAX_OTHERS and glow_guy in waiting:
+        npc = glow_guy
+    else:
+        npc = random.choice(waiting)
+    # If he is on the floor already, the player can talk to him now.
+    seen = glow_guy and (npc == glow_guy or glow_guy.location == player.location)
+    player.db.others_since_glow_guy = 0 if seen else others + 1
     npc.location = player.location
     player.msg(f"{npc.db.arrival} and starts dancing with you.")
     player.location.msg_contents(

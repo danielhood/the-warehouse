@@ -115,7 +115,8 @@ works 60% of the time and otherwise leaves an unrecognizable tattoo.
 ## Dancing partners and the glow stick quest
 
 `dance` in the middle of the floor has a 50% chance of bringing someone over.
-`talk` to them within 15 seconds, before they wander off.
+`talk` to them within 15 seconds, before they wander off. After three others,
+the next one your dancing brings is always the one with the side quest.
 
 One of them starts a side quest. Spoilers:
 

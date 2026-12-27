@@ -6,6 +6,7 @@ from evennia import Command, create_object, search_tag
 from evennia.commands.default.general import CmdGet
 
 from typeclasses.body_art import BusinessCard
+from typeclasses.glow_quest import take_sticks
 from typeclasses.notes import MAX_HELD, MAX_LENGTH, Note
 
 NOTE_WORDS = ("", "note", "message", "picture", "drawing", "sketch", "paper", "sheet")
@@ -175,10 +176,11 @@ class CmdTake(CmdGet):
       take <object>
       take note          (the one you just read, or a random one)
       take note from board
+      take glow sticks   (when someone has offered you a pair)
     """
 
     key = "get"
-    aliases = ["grab", "take"]
+    aliases = ["grab", "take", "buy"]
 
     def func(self):
         player = self.caller
@@ -186,6 +188,14 @@ class CmdTake(CmdGet):
         words = self.args.lower().split()
         from_board = "board" in words and words != ["board"] and words != ["cork", "board"]
         name = " ".join(words)
+
+        if player.db.glow_quest in ("asked", "borrowed") and (
+            "sticks" in name or "glowsticks" in name
+        ):
+            if any(obj.tags.has("hooded_figure", category="world_id")
+                   for obj in player.location.contents):
+                take_sticks(player)
+                return
 
         # A sheet lying in the room is picked up before one on the board.
         lying = any(isinstance(obj, Note) for obj in player.location.contents)

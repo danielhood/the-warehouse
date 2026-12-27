@@ -5,6 +5,7 @@ import random
 from evennia import Command, create_object, search_tag
 
 from typeclasses.notes import safe
+from typeclasses.party import summon_partner
 from typeclasses.venue import DRINKS, Drink, find_drink
 
 MAX_DRINKS = 3
@@ -88,6 +89,8 @@ class CmdDance(Command):
             return
         player.msg(random.choice(DANCE_MOVES))
         announce(player, "{player} dances.")
+        if player.location.tags.has("floor_middle", category="world_id"):
+            summon_partner(player)
 
 
 class CmdMenu(Command):

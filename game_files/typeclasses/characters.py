@@ -9,6 +9,7 @@ art can be many things at once and is in body_art.py.
 from evennia.objects.objects import DefaultCharacter
 
 from typeclasses.body_art import art_line, body_art
+from typeclasses.glow_quest import wearing_pass
 from typeclasses.notes import safe
 from typeclasses.objects import ObjectParent
 
@@ -28,7 +29,10 @@ class Character(ObjectParent, DefaultCharacter):
             for attr, label in LOOKS
             if self.attributes.get(attr)
         ]
-        return lines + [art_line(art) for art in body_art(self)]
+        lines += [art_line(art) for art in body_art(self)]
+        if wearing_pass(self):
+            lines.append("A VIP pass hangs around their neck.")
+        return lines
 
     def get_display_desc(self, looker, **kwargs):
         lines = self.get_look_lines()

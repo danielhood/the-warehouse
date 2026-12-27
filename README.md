@@ -72,7 +72,7 @@ are left in the room.
 The basement door leads to a damp hallway, and its stairs lead up to the dance
 floor.
 
-    hallway - edge of floor - middle of floor - DJ (back room blocked)
+    hallway - edge of floor - middle of floor - DJ - back room (VIP pass)
                                    |
                             lobby and bar room
 
@@ -112,6 +112,19 @@ tattoos, body paint and face paint. Have as many as you like.
 A permanent tattoo can't be removed. It can be covered with another, which
 works 60% of the time and otherwise leaves an unrecognizable tattoo.
 
+## Dancing partners and the glow stick quest
+
+`dance` in the middle of the floor has a 50% chance of bringing someone over.
+`talk` to them within 15 seconds, before they wander off.
+
+One of them starts a side quest. Spoilers:
+
+1. The guy in gold-rimmed sunglasses asks for something bright. `talk` to him.
+2. The figure in the basement now offers glow sticks: `take glow sticks`.
+3. Dance until he is back, then `give glow sticks to sunglasses guy`.
+4. `give $5 to figure`, then `wear vip pass`.
+5. The bouncer lets you into the back room.
+
 ## Change things
 
 | What | Where |
@@ -119,6 +132,8 @@ works 60% of the time and otherwise leaves an unrecognizable tattoo.
 | Room and NPC text | `game_files/world/basement.py`, `upstairs.py` |
 | Vendors, mirror, how players look | `game_files/typeclasses/vendors.py`, `characters.py`, `game_files/commands/style.py` |
 | Tattoos, paint, the shop's card | `game_files/typeclasses/body_art.py`, `game_files/commands/tattoo.py` |
+| Dance partners | `DANCERS` in `game_files/world/upstairs.py`, `game_files/typeclasses/party.py` |
+| Glow stick quest | `game_files/typeclasses/glow_quest.py` |
 | DJ, drinks, song length | `game_files/typeclasses/venue.py` |
 | How NPCs react | `game_files/typeclasses/npcs.py` |
 | Verbs players can use | `game_files/commands/interact.py` |

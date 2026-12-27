@@ -4,7 +4,7 @@ Milestone 2: the hallway and the party upstairs.
 Edit the text here, then restart the server.
 """
 
-from evennia import search_tag
+from evennia import create_object, search_tag
 
 from world.common import ensure
 
@@ -63,6 +63,12 @@ ROOMS = {
          "Someone opens the door from the main room, looks around, and quickly "
          "darts back inside."],
     ),
+    "back_room": (
+        "Back Room", "muffled",
+        "A small room behind the DJ: worn velvet couches, low red light and a "
+        "cooler of water. The door takes the edge off the music.",
+        [],
+    ),
     "bar": (
         "Bar Room", "loud",
         "A side room with a long bar. It's an open bar tonight. A chalkboard "
@@ -88,14 +94,13 @@ EXITS = [
     ("floor_middle", "lobby", "lobby", []),
     ("floor_middle", "bar", "bar", ["side room"]),
     ("dj_area", "floor_middle", "middle", ["back", "dance floor", "floor"]),
+    ("back_room", "dj_area", "door", ["dj", "out", "back"]),
     ("lobby", "floor_middle", "dance floor", ["middle", "floor", "back"]),
     ("bar", "floor_middle", "dance floor", ["middle", "floor", "back"]),
 ]
 
 # Exits that are there to be seen but not used: (room, name, other names, reply)
 BLOCKED = [
-    ("dj_area", "back room", ["backstage"],
-     "The bouncer steps in front of you and shakes his head."),
     ("lobby", "street doors", ["street", "doors", "outside"],
      "You push a door open, feel the cold, and decide the night isn't over."),
 ]
@@ -132,6 +137,33 @@ PEOPLE = [
      "of paint and a buzzing tattoo machine."),
 ]
 
+# Who can turn up when someone dances in the middle of the floor:
+# (tag, typeclass, name, other names, how they arrive, description)
+PARTY = "typeclasses.party.PartyGoer"
+DANCERS = [
+    ("dancer_pigtails", PARTY, "girl with pink pigtails", ["girl", "pigtails"],
+     "A girl with pink pigtails bounces out of the crowd",
+     "All energy, and a fantastic dancer. She hasn't stood still all night."),
+    ("dancer_braids", PARTY, "girl with silver braids", ["girl", "braids"],
+     "A girl with silver braids spins out of the crowd",
+     "Full of energy and dancing like she invented it."),
+    ("dancer_tiedye", PARTY, "long haired guy in a tie-dye shirt",
+     ["guy", "long haired guy", "tie-dye", "tie die"],
+     "A long haired guy in a tie-dye shirt sways out of the crowd",
+     "Long hair, a swirl of tie-dye and a very relaxed smile."),
+    ("dancer_spiky", PARTY, "guy with spiky hair and sunglasses",
+     ["guy", "spiky guy", "spiky hair"],
+     "A guy with spiky hair and sunglasses pops out of the crowd",
+     "Hair in sharp spikes, sunglasses on, indoors, at night."),
+    ("dancer_cat", PARTY, "tall guy in a cat costume", ["guy", "cat", "tall guy"],
+     "A tall guy in an amazing cat costume prowls out of the crowd",
+     "Ears, whiskers, a long swishing tail: a truly amazing cat costume."),
+    ("glow_guy", "typeclasses.party.GlowGuy", "guy in gold-rimmed sunglasses",
+     ["guy", "gold-rimmed sunglasses", "sunglasses guy", "dark haired guy"],
+     "A dark haired guy in gold-rimmed sunglasses slides out of the crowd",
+     "Dark hair, a slick collared shirt and gold-rimmed sunglasses."),
+]
+
 
 def build():
     basement = list(search_tag("basement", category="world_id"))
@@ -159,6 +191,23 @@ def build():
 
     for where, tag, typeclass, key, aliases, desc in PEOPLE:
         ensure(rooms[where], tag, typeclass, key, aliases, desc)
+
+    # The way into the back room. It used to be a door that never opened.
+    door = ensure(rooms["dj_area"], "blocked_dj_area", EXIT, "back room",
+                  ["backstage"], None, destination=rooms["back_room"])
+    door.destination = rooms["back_room"]
+    door.locks.add("traverse:vip()")
+    door.db.err_traverse = "The bouncer steps in front of you and shakes his head."
+
+    for tag, typeclass, key, aliases, arrival, desc in DANCERS:
+        found = list(search_tag(tag, category="world_id"))
+        npc = found[0] if found else create_object(
+            typeclass, key=key, tags=[(tag, "world_id"), ("dancer", "pool")])
+        npc.key = key
+        npc.aliases.add(aliases)
+        npc.db.desc = desc
+        npc.db.arrival = arrival
+        npc.location = None  # nobody is on the floor after a restart
 
     dj = list(search_tag("dj", category="world_id"))[0]
     if not dj.scripts.has("setlist"):

@@ -5,6 +5,7 @@ import time
 from evennia import search_tag
 from evennia.utils import delay
 
+from typeclasses.glow_quest import wearing_pass
 from typeclasses.notes import safe
 from typeclasses.npcs import NPC
 from typeclasses.objects import Object
@@ -69,7 +70,10 @@ class Bartender(NPC):
 
 class Bouncer(NPC):
     def at_interact(self, player, verb):
-        player.msg("The bouncer shakes his head without looking at you.")
+        if wearing_pass(player):
+            player.msg("The bouncer glances at your VIP pass and nods at the door.")
+        else:
+            player.msg("The bouncer shakes his head without looking at you.")
 
 
 class DJ(NPC):

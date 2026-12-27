@@ -97,10 +97,17 @@ Open to everyone early on, not locked behind an achievement.
 - [ ] More vendors for other parts of a player's look.
 - [ ] Try it on a live server with two browsers.
 
+## Dancing partners and first side quest
+
+- [x] Dancing in the middle of the floor can bring over an NPC for 15 seconds.
+- [x] Glow stick quest, earning a VIP pass to the room behind the DJ.
+- [ ] Something to do in the back room.
+- [ ] More side quests started on the dance floor.
+
 ## Next steps
 
 1. **Run milestones 1 and 2** on the Ubuntu host. Fix what breaks.
-2. **First side quest**, finishable alone in a few minutes.
+2. ~~**First side quest**, finishable alone in a few minutes.~~ Glow sticks.
 3. **Small quest system**, built for that quest, with a `quests` command.
 4. **Grow the world**, then add the main story.
 5. **Rehearse on the event network** with several machines, and back up the
@@ -108,7 +115,7 @@ Open to everyone early on, not locked behind an achievement.
 
 ## Open questions
 
-- What is behind the bouncer, and how does a player get in?
+- What happens in the back room behind the bouncer? (A VIP pass gets you in.)
 - Can players go out to the street?
 - What is the main story line?
 - Do changes players make to the world last, or reset after a while?
